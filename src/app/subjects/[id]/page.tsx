@@ -3,7 +3,7 @@
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Download, Plus, Sparkles, Trash2 } from "lucide-react";
+import { Download, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
 import { useRevisionStore } from "@/lib/store";
 import { getDueCards } from "@/lib/srs";
 import { COLOR_STYLES } from "@/lib/colors";
@@ -88,12 +88,20 @@ export default function SubjectPage({ params }: { params: Promise<{ id: string }
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Fiches</h2>
-          <Link href={`/subjects/${subject.id}/notes/new`}>
-            <Button variant="secondary">
-              <Plus className="h-4 w-4" />
-              Nouvelle fiche
-            </Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link href={`/subjects/${subject.id}/notes/import-ai`}>
+              <Button variant="secondary">
+                <Wand2 className="h-4 w-4" />
+                Importer avec l&apos;IA
+              </Button>
+            </Link>
+            <Link href={`/subjects/${subject.id}/notes/new`}>
+              <Button variant="secondary">
+                <Plus className="h-4 w-4" />
+                Nouvelle fiche
+              </Button>
+            </Link>
+          </div>
         </div>
         {notes.length === 0 ? (
           <p className="text-sm text-slate-500 dark:text-slate-400">Aucune fiche pour l'instant.</p>
