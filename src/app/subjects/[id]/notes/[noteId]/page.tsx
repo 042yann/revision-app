@@ -5,17 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Bot, Eye, HelpCircle, Pencil, Sparkles, Trash2 } from "lucide-react";
+import { Bot, Eye, HelpCircle, Layers, Pencil, Sparkles, Trash2 } from "lucide-react";
 import { useRevisionStore } from "@/lib/store";
 import ClozeText from "@/components/ClozeText";
 import Button from "@/components/Button";
 import SummaryBox from "@/components/SummaryBox";
 import QuizPanel from "@/components/QuizPanel";
 import ChatPanel from "@/components/ChatPanel";
+import FlashcardGenPanel from "@/components/FlashcardGenPanel";
 import ShareNoteButton from "@/components/ShareNoteButton";
 import { inputClass } from "@/lib/ui";
 
-type Mode = "preview" | "edit" | "review" | "quiz" | "assistant";
+type Mode = "preview" | "edit" | "review" | "quiz" | "flashcards" | "assistant";
 
 export default function NotePage({
   params,
@@ -95,6 +96,7 @@ export default function NotePage({
             { key: "edit", label: "Éditer", icon: Pencil },
             { key: "review", label: "Réviser", icon: Sparkles },
             { key: "quiz", label: "Quiz", icon: HelpCircle },
+            { key: "flashcards", label: "Flashcards IA", icon: Layers },
             { key: "assistant", label: "Assistant", icon: Bot },
           ] as const
         ).map(({ key, label, icon: Icon }) => (
@@ -132,6 +134,16 @@ export default function NotePage({
         ) : (
           <p className="text-sm text-slate-400 dark:text-slate-500">
             Ajoute du contenu à cette fiche avant de générer un quiz.
+          </p>
+        )
+      )}
+
+      {mode === "flashcards" && (
+        content.trim() ? (
+          <FlashcardGenPanel subjectId={id} noteId={noteId} content={content} />
+        ) : (
+          <p className="text-sm text-slate-400 dark:text-slate-500">
+            Ajoute du contenu à cette fiche avant de générer des flashcards.
           </p>
         )
       )}
