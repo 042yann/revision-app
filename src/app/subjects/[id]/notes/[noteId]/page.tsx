@@ -27,7 +27,10 @@ export default function NotePage({
 
   const note = useRevisionStore((s) => s.notes.find((n) => n.id === noteId));
   const subject = useRevisionStore((s) => s.subjects.find((sub) => sub.id === id));
-  const noteCards = useRevisionStore((s) => s.cards.filter((c) => c.noteId === noteId));
+  // Tableau complet (référence stable) filtré dans le corps du composant —
+  // voir le commentaire équivalent dans subjects/[id]/page.tsx.
+  const allCards = useRevisionStore((s) => s.cards);
+  const noteCards = allCards.filter((c) => c.noteId === noteId);
   const updateNote = useRevisionStore((s) => s.updateNote);
   const deleteNote = useRevisionStore((s) => s.deleteNote);
 

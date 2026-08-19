@@ -16,8 +16,14 @@ export default function SubjectPage({ params }: { params: Promise<{ id: string }
   const router = useRouter();
 
   const subject = useRevisionStore((s) => s.subjects.find((sub) => sub.id === id));
-  const notes = useRevisionStore((s) => s.notes.filter((n) => n.subjectId === id));
-  const cards = useRevisionStore((s) => s.cards.filter((c) => c.subjectId === id));
+  // On sélectionne les tableaux complets (référence stable) et on filtre
+  // ensuite dans le corps du composant : filtrer *dans* le sélecteur Zustand
+  // renvoie un nouveau tableau à chaque rendu, ce qui casse la comparaison de
+  // référence de useSyncExternalStore et provoque une boucle de rendu infinie.
+  const allNotes = useRevisionStore((s) => s.notes);
+  const allCards = useRevisionStore((s) => s.cards);
+  const notes = allNotes.filter((n) => n.subjectId === id);
+  const cards = allCards.filter((c) => c.subjectId === id);
   const deleteSubject = useRevisionStore((s) => s.deleteSubject);
   const deleteNote = useRevisionStore((s) => s.deleteNote);
   const deleteCard = useRevisionStore((s) => s.deleteCard);
