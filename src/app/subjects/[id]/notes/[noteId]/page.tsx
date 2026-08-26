@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Bot, Eye, HelpCircle, Layers, Pencil, Sparkles, Trash2 } from "lucide-react";
+import { Bot, Eye, HelpCircle, Layers, Merge, Pencil, Sparkles, Trash2 } from "lucide-react";
 import { useRevisionStore } from "@/lib/store";
 import ClozeText from "@/components/ClozeText";
 import Button from "@/components/Button";
@@ -13,10 +13,11 @@ import SummaryBox from "@/components/SummaryBox";
 import QuizPanel from "@/components/QuizPanel";
 import ChatPanel from "@/components/ChatPanel";
 import FlashcardGenPanel from "@/components/FlashcardGenPanel";
+import CompleteNotePanel from "@/components/CompleteNotePanel";
 import ShareNoteButton from "@/components/ShareNoteButton";
 import { inputClass } from "@/lib/ui";
 
-type Mode = "preview" | "edit" | "review" | "quiz" | "flashcards" | "assistant";
+type Mode = "preview" | "edit" | "review" | "quiz" | "flashcards" | "complete" | "assistant";
 
 export default function NotePage({
   params,
@@ -97,6 +98,7 @@ export default function NotePage({
             { key: "review", label: "Réviser", icon: Sparkles },
             { key: "quiz", label: "Quiz", icon: HelpCircle },
             { key: "flashcards", label: "Flashcards IA", icon: Layers },
+            { key: "complete", label: "Compléter (IA)", icon: Merge },
             { key: "assistant", label: "Assistant", icon: Bot },
           ] as const
         ).map(({ key, label, icon: Icon }) => (
@@ -146,6 +148,10 @@ export default function NotePage({
             Ajoute du contenu à cette fiche avant de générer des flashcards.
           </p>
         )
+      )}
+
+      {mode === "complete" && (
+        <CompleteNotePanel noteId={noteId} existingContent={content} onSaved={(newContent) => setContent(newContent)} />
       )}
 
       {mode === "assistant" && (
